@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Ignite Recap 아젠다</title>
+<meta name="claude:search" content="Microsoft Ignite Recap 행사의 모바일용 아젠다 페이지입니다. 전체 일정, 키노트, 3개 트랙의 오후 세션, 핸즈온 랩을 보여 주고 트랙별로 걸러 볼 수 있습니다. 남색 헤더에 네온 라인 키비주얼, 트랙별 색상 카드로 된 행사 시간표, 프로그램 안내 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 원본 Ignite Recap 아젠다 이미지의 톤을 그대로 — 차분한 행사 안내
+   IDEA: 원본 KV(남색 배너 + 네온 라인)와 섹션 바·카드를 폰 한 줄로 재배치
+   PICTURE: 상단 KV 밴드, 시간대별 세션 카드
+   COLOUR/TYPE: 네이비 #0b1035, T1 #1ea7df, T2 #3e6ff0, T3 #6959e0, Lab #9a4fd7/#d6468a, Noto Sans KR
+   LAYOUT: 480px 컬럼, 트랙 필터 스티키 */
+:root{color-scheme:light;--navy:#0b1035;--ink:#141733;--sub:#3a3d58;--mut:#62667f;--card:#f1f5f9;--line:#e3e7ef;
+--t1:#1ea7df;--t2:#3e6ff0;--t3:#6959e0;--l1:#9a4fd7;--l2:#d6468a;--grad:linear-gradient(90deg,#27a2dc,#787ab4 55%,#d44993)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#e7e9f1;scroll-padding-top:64px}
+body{max-width:480px;margin:0 auto;background:#fff;color:var(--ink);font:15px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;background:linear-gradient(100deg,#0a0d3e 0%,#0f1260 55%,#1d1898 100%);color:#fff;padding:34px 20px 112px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+.hero h1{position:relative;font-size:28px;line-height:1.28;font-weight:900;letter-spacing:-.01em}
+.hero .lead{position:relative;font-size:14px;color:#c4c8ef;margin-top:10px}
+.kv{position:absolute;left:0;right:0;bottom:0;height:104px;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACCAyADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4iyPejI96ZmlzX6GmcI7I96M/Wm5pc1VwHfnS5Hqabk0ZqkwH5HqaXP1qPNLuqrgPyPejI96bmjNUmA/I9TTmPzd6izzTnb56tMB2frS8ep/Oo80oNUmA/wDE/nQCPU03Ioz71SYD8j3pePU0zPXmgGquA/j1NLxnqaYDS5qkwH5HqaTOfWkoppgKOnenDHqaZSg07gS8eU3Joixu6mm9YjSxdRTZMtjf03G9eTXvHwMGPGo69K8H077y17x8DD/xWg+lYVHZH53xrrltf/Cz6OP3j9TQfut/umj+I/U0pPyt/umsFVP5q5T5E+JX/I9ah1615ffD5jya9P8AiUf+K61D615hffeNeph56H9UcNq2Fpf4V+Rkv97vSdR3pJPvUmeK6HI+yjsLx6mj86KKzuMXHHenw/8AHynX7wptOh5uI/8AeFOG4z6d+If/ACZ9on0r5fXoOT0FfUHxC/5M+0T6V8wD7o+grOi9H6nyPBv+61v+vk/zF/OrWmD/AInll1/4+E/9CqqeRVrTP+Q3Zf8AXdP/AEKt09D6yp8D9DuvjL/yUXv/AKiP+VefDGO9egfGX/ko3/bCP+Vee1VJ+6jzsk/3Cj/hQ78TRkep/OkJ4pK6FI9Qfx6ml496jzS5qkwH8e9KMe9MzS5qrgPx7mnPjy061Hup7n92lNSAb3704fjTKcDScgPRfgb/AMl00/r/AMes/wD6Ca4PUv8AkO6hyf8Aj7l/9CNd38DT/wAX007/AK9Z/wD0E1wmo/8AId1D/r7l/wDQjXzmEf8AxkGJ/wCvNL/0qqdcv92j6v8AJFf86X86QGlr6lSOQPxNIce9BNHXrVcw0h6/jT0/4+rXr/x8x/zqNaeh/wBKtP8Ar5j/APQqhsd9T78tP+Qdaf8AXCP+VfL37Qn/ACUGDr0r6hs/+Qdaf9cI/wCVfL37Qv8AyUCD6V/MfhPL/jIV/hkfrnGH/Ir+aPJVxsbk0nHqaF+41IK/qRSPyJjhj1NOyMd6ZSg1SkKwv4ml/hPJ6Gm5NBPyn6GrUgOzP/JIk5PWuPXoOvSuvP8AySFP96uOB+UfStJS2PRx/wDy7/woeevel49TTM0tCmcA7j3o/E03PvS5q+cBfxNKfXmm5pcinziHMfm70vHvTWPzUgNNTGPz9aMj1NNzRmr5wH8HuaXI9TUeaXPNPnAk49TR+dMzRmmqhI8fjS5+tR7qNxqlUKJOPU0uR6mo91Luq1UAdkeppyn5G61HmnA/I1HtRMdn3NGfrUe40ueKaqgh+frRke9R5o3VXthkmR6mjPuaj3UbqPbASZHvRke9R7qN1T7UDjqKXFGK/IkzO4ooooq1IApR9aMUtVcLhRRRTUgDNLmkpcCrTAUdac336bjmnN9+ruA3FLgijmlyaakAUuKAfWlqlIVxKUcd6KMVXMA6ikxS81SkFwpQaSnYFVzBcKKTFLTuFx//ACzanRfeFNz+6anQ9QapsU9je077w9q93+Bn/I6fhXg+ndRXvHwL/wCR1H0rlrytBn55xor5dX/ws+kP4j9aGA2t/umj+I/U0rfdb/dNeZ7U/nFRPkL4lf8AI9ah/vV5hffeNenfEv8A5HzUP96vML4/Ma9vDz91H9Q8Of7tS/wr8jIk+9SDrSv1NNFdfMfYR2Hcd6Wm0ZNHMUPzT4P+PiP/AHhUWeKfCf8ASE/3hTi9QPp/4h/8meaJ9K+XwflH0FfT/wAQz/xh5on0r5eH3R9BWdJ6M+R4N/3Wt/18n+Y/NWtM/wCQ5Zf9d0/9CqnVvTD/AMTyyH/Twn/oVbJn1dT4H6Hd/Gb/AJKN/wBsI/5V55mvQfjOf+Lj/wDbCP8AlXnmaqm/dRwZL/uFH/ChSaM0hPNJW6kemPB9aWmA8UuapSGOpc00E9KXdzVcwC5qRv8AVrUWTT2P7tKfNoFxAadmmAmnZqeYD0X4Gn/i+unf9es3/oJrhNR/5Duof9fcv/oRrufgYf8Ai+un/wDXrP8A+gmuE1E/8T3UP+vuX/0I187hZf8AGQYn/rzS/wDSqp1S/wB2j6v8kRZFJkU3NGa+oUjkHZFLTMilzTcikSKaen/H3a/9fMf86hBNSRn/AEy0/wCvmP8AnSctA6n3/af8g60/64R/yFfLn7Q3/JQYPpX1HZ/8g60/64R/yr5c/aG/5KBB9K/mTwpduIF/hkfrnGH/ACK/mjyZD8jU2kU/I1Nya/qDmPyIfmjNMzRk1akNEmaN3yn6VHk0FjtP0NVzjO2J/wCLQp/vVxwY4H0rryf+LQIf9quNDcD6VpOe3od+Yf8ALv8AwokzRk0zdmjPvSUzzx+aUNUe6jNVzgS5NGai3U7cPWjnAkY80maazc0m41SmBJu96M1HmjPvVKYyXJoyaiz70bqPaAS7qXdUWRRkUe0ESbjS7qj3elJuNUqgyXd70bveos0ZqvaAS7qcG/dtUG408N8jUvaAP3CjdxUW6jdR7QRJupd1RbjRuNV7UZJuo3VHuNG40vagSbqN1R7qN1L2oHM0UuKMV+XmQYoxRzS1SYCYpaKKaYgpeKMUY5pqQAMUuPSk7UtWpAHent96md6e336rmASiilBpqQXDPvS5pvFFUpAOopADS1XMAuTijNJS5qlIBaKKKpSAXNGaTIoq1IB//LI0+E80wf6pqdD1qnIUtjf0z7wr3n4F/wDI6j/drwbTPvCvefgX/wAjuPpXDi52gz4HjLXLq3oz6P8A4j9aD91sf3TTv4j9TQfut/umvC9qfzrynyB8ST/xXmo/71eYX/3jXp/xK/5H3UfrXl1+fnNfSYefuo/pvh3/AHWl/hX5GTIfmNNBxSv1NNzXapH10dh2aCabmlp8xQZNSQf8fKf7wqOnwf8AHyn+8KqMtQPqD4h/8meaJ9K+Xh90fQV9QfEP/kzrRPpXy6vQfQVMJaHyHBv+7Vv+vk/zH5qzph/4nll/18J/6FVQ1a0z/kOWP/Xwn/oVaKR9ZU+B+h3fxnP/ABcf/thH/KvPAa9B+M//ACUf/t3j/lXngpwlZI8/Jf8AcKP+FDs80ZFJRWqkemOpM0lFWpgPzRmm5NGafOMfup7n92lQ5qR/uJT5wAHNLupgNGaSmI9I+Bhz8ddP/wCvWf8A9BNcHqJ/4nmof9fcv/oRruvgV/yXbTx/06T/APoJrg9S/wCQ7qH/AF9y/wDoVfO4Wf8Awv4n/r1S/wDSqp2T/wB2j6v8kQk+lJmmk0d6+oUzkQ7NLmmUuQBTcxkgNPjP+l2mf+fmP+dRA0+P/j8tP+vmP+dQ56Atz9BbP/kHWf8A1wj/AJV8tftEcfEGD6V9S2f/ACDbT/rhH/Kvlj9oo/8AFwoPpX80+Fjtn6/wyP1zjD/kV/NHkan5Gpm6lX7jVHX9OqZ+RdR+TRmmUVXOMfuNLu+U/Q1Hz1pT9089qOcDtif+LPJ/vVxgPA+ldiT/AMWcT/erjAeB9K1qz29D0Mw/5d/4UPyaMnNMoqVUPPH5oyaZRntVe0C5Juo3UzNGaXtAJWPPFJux1NNY803IpqoBJvo3VHmjNUqgyTfRvqPNLR7QCTdRu96jz70ZNL2giTdjrRuqPNFUqgyTcfWjcfWo6Kr2gEu71pyn5GqCnj/VtUuoA7NG6o80ZoVQRJuo3GoqOfWn7QZLuo3VFS0e0Ak3Ubqjz7UZpe0EYuKCKWivz0zG0U6imAmKMClopMAAxRRRQAUUUVSYgp7fepnenP8AequYdwoptLmjmAWlzTc0tUpAOzRTaKpSAdRTc0uarmAWl4puRS5pqQCmkzRRVqYyRT+6anwnmo1P7pqlg6iqc9CJvQ39N+8pr3r4EKT413egrwbTRytfQvwBhD+IbuY9UHFeZjqlqUmfn/GUksvreh9C/wAR+poP3W/3TSkc/jQ2BG5/2TXzntT8A5T49+JX/I+aj/vV5bf/AHzXpvxKcN481Eg5G6vML8jca+tws/cR/SvD6thqfovyMp/vUmc0OfmNNzXcpn1cdhe3WlxTc0Zqucq4vtT4eLhP94VHkU+A/wCkR/7wqoz1EfUXxE/5M50M+1fLi/cH0FfUXxE/5M40M+1fLY+6PoKFI+R4O/3at/18n+Y+rWmf8hyx/wCvhP8A0KqmRirWln/ieWP/AF8J/wChVSkfWT+B+h3fxo/5KR/2wj/lXndeh/Gk4+JP/bvH/KvOwaaloefkv+4Uf8KFoxSZoyKtTPUHY96WmZFLmq5wHUUmaM0+cBe9PY/u0qPNSP8A6tKamA3NGaTNGaFMD0j4E/8AJeNO/wCvSf8A9BNcFqPOvaj/ANfcv/oRru/gSf8Ai++nf9es/wD6Ca4LUT/xPtQ/6+5f/QjXz2Fn/wAL2J/69Uv/AEqqdc3/ALNH1f5Ihz7UZpuRRkZr6ZVDkHZFLTMijNPnHckGafH/AMflp/18x/zqLNSRH/TLT/r5j/nUSnoC3R+hFn/yDbT/AK4R/wAq+V/2iv8AkocH0r6os/8AkHWf/XCP+Qr5W/aLP/Fw4PpX83+GDtnv/bsj9c4x/wCRX80eQqfkamZpV+69NzX9Lc5+QjqKbmiq9oVcdSH7p+hpKD90/Q0e0C52x/5I2n+9XFj7o+ldmT/xZlP96uKB4GPStq8/h9EehmH/AC7/AMKHUuabmjPvWaqHn3FzS5puaM0/aDuOyaM+9NyKM0vaCHnrxSZoYjNJTVQB1FNpMiq9oMfnFGabmjNDqBcdRTc0ZFT7QQ6jNJmkzVKoFx1FNz70bveq9oO48nNKP9W1MBpwPyNS9oK4lLmm5ozS9oA7NGabx6UnFP2o7j80ZpvHpRmj2oXHZPrSfjSZozS9oK5lUUYNGDXxpncKKMUU7CCilwe1Jg0WHcKKXBpMGkFwoooqrAAzmnP9+m96c3+sp2AbRRRg1NguFFL2NJTsIOaXNJ3opjFzS5FNoo1AXIpe1No5p8wx1Lmm80tNSFckU/umqa3GSKgX/VmrdqpLCnKehlVdkdDpafMDX0h8AbKZbm/u9pEZAwa+edKiOa+s/gnps1n4FNzKo2z/AHTXiZpX5aTXc/NOOMTyYGcf5mkel4qC8Yx6dcSD+GJj+lWKxPF+qpongfUNSkGVSMrj68V85CpzSSR+N0KLqVIwitW0j448VXhvNau7ljy0jD9a4O9f5zXU6xLullf++5f864+8bLmvuKErKx/S+WU+SCiuhSc/NSZppPzUZrrUj3EOzRkU3IparmKFzUkB/wBIj/3hUOakgP8ApEf+8KuM9QPqT4i/8mb6H9K+WlPyD6CvqT4jf8ma6H9K+WQflH0FNysfI8Hf7tW/6+T/ADH5q1pZ/wCJ5Y/9fCf+hVTzVrSz/wATyx/6+E/9CoUz6up8D9DvPjSf+Lkn/r3j/lXnea9D+NX/ACUn/t3j/lXnWarnPPyX/cKP+FDs0ZFJmimpnpjs0UzIpc1SmFx1FNzSg8U+cdx+ae5/dpUOae5/dpTUxBS5pmRRQphc9J+A5/4vxp3/AF6T/wDoJrgdSP8AxPdR/wCvuX/0I13nwHP/ABfjTv8Ar0n/APQTXA6if+J9qP8A19y/+hGvnsNP/hdxP/Xql/6VVOyf+7Q9X+SISeKTPNJmkr6RTOS4/PNGaZS5FP2gXH1JER9ttP8Ar5j/AJ1DmnxH/TbT/r5j/nUynoOO6P0Osv8AkHWf/XCP+VfKn7Rpx8RIPpX1XZ/8g2z/AOuEf8q+Uv2jz/xcSD6V/O/ho7Z4n/dkfrvGP/Ir+aPIFPyPTc0Kfkam5r+juc/IB2aM0yin7Qofmgn5T9DTM+9BJ2n6GjnA7lj/AMWYT/eric8D6V2jH/iy6f71cQD8o+lb4ifw+iPQzB/w/wDCiTd70ZNMzSg+lYqZ51x2aUGmUZNV7QY/NGaZS8Z6VPtAuPY80mRSP96m5NP2gh+fejNNB9aXNUqgxc8UZFNzRmh1AHZFGRTc0Z96n2gD8ijd70zNGapVAH5ozTQaM0/aAOz705T+7aos04H5Gpc4XDIpc0zNGaPaAP3e9GaZkUZFPnAfu96M0zIozRziuOyKMim5ozS5xlKiiivnbEWEwTRilop2CwmDS0UUrCYUUUUWATFGKWimMTFOb79JTn+9T6AMxRz60tFSxBSY5paKEAmKMUtFMegmKMUtFACYoxS0UhBR+FGaVRmiwaEkSloyK1rCDLDiqlrCShOK6PTbQkjisa00kcOKqqKZvaBps95fW9rbxl5JHC7R6d6+1PDmkRaF4Xs9KhOViQHPueteGfA7wmbnXv7emj/d2o+QsODmvojvXxub4zmqKmuh+JcaZj7fELDRekdX6v8Ay/UK8r+OmuNp/gdNJUAi/wDvH0xXqvTGe3NfLvxt8QLqPjSS1STMdsMAA8CufLF7WuvLU8vhbA/Wcwg2tI6/5fieNapL29sVy9y+WNbWpTZY81z8zZY193R2P6AwkOWKIc0uaSitrs7xc0ZpKKLsBc1JAc3Mf+8KiPSpbQbtQtV/vTIv5mrjLULn1J8S/wBz+x3oUbdSK+WFPyj6CvrH9oC3/sn9nrw7p3T90rfmK+TB90fQVc5WZ8jwVLnwM6i+1Ob/ABH5q1pf/Idsf+vhP/QqpZq3pf8AyHbH/r4T/wBCqVM+sqfAzvfjX/yUr/t3j/lXnOa9F+NZ/wCLlf8AbvH/AOg15xk1TnqcGS/7hR/wofmlzimZozS5z0x2aMim5ozVqYD8jNLuqPIpcijnAfmnuf3aVDuqRz+7Smp6CEyKWmZozQphc9K+Ax/4vzp3/XpP/wCgmuB1I/8AE+1H/r7l/wDQjXefAX/kvOnf9es//oJrgNSP/E+1H/r7l/8AQjXgYaf/AAu4j/r1S/8ASqh2z/3aHq/yRDk0uTTM0Zr6H2hxj80Zpm6lyaftAHZqSE/6baf9fMf86hzT4D/p1p/18R/zolPRlQ+JH6J2f/INs/8ArhH/ACr5Q/aQ4+IsH0r6vs/+QdZ/9cI/5V8n/tInHxFg+lfz94cO2dX8pH67xl/yK/mjx5T8j03tQh/dvTc1/QvtD8f6jqM4NMyaM01UGPzQT8p+hpmaCflP0NL2gHdMf+LLJ/vVxAPyj6V2rH/iyif71cOD8o+ldWKn8H+FHoZh/wAu/wDCiTNLniowTijd7VzqoeeSUmabn2pN3HSn7QLjweacDUeeaXPPWpdQCRjzTc+9I55puTTVQB4b3pc1Hml3VftAuPzxRmoy1GaXtAuSZozTAeKXNT7QB2aMmoyaM1SqASZFGRTN2KXNVzjuOzTgfkaocinqf3bUvaCFzRmmg4pCeaXtAH5ozUeRRmn7QCTNGajyKM0e0AkzRmo80Zpe0Agop+9f7tG4f3a8ywrjKKfuH92jI/u07ILjB1owakDD+7RuX+7RZCZH+FFSbh/dFGR/cpWQrjMUYp+4f3KNw/uU7ILjcUrj56duH9yldhu+5TsguRY4pMGpNw/uUbh/cpWQXGdaMU/d/sUbh/cosguMxRin7h/coz/sUWQXGYoxUmf9ilHP8NFkFyLFJg1ZCZ/hqVIcn7lS2kS5pFQRsTVqC2JPSr0NoWI+Ste0sMkfJWFSql1OWriFFFfT7ElMYr0DwZ4TvPEWuQadaIfmPzPjhRSeFfCeoa9qEdjp9ozuxwWxwB65r6m8EeBrDwfpQSMCW7cfvJsc59K+bzbNo4eNk/eZ8NxHxDHBwcYO83sv1Zr+HNAtPDfh2DSrRRtjHzMO571rY5pcUhKopdyAqjJJ6AV8RKu5O7erPx+pKVSTnJ3bOd8beJIPC3g671KTDSBSsaZ5YmvjDXdSlvLya6mcvJIxYk+/avUPjF46XXvEBsbSQtZ2pKqQeGPevEdQvAxIr7nI8E6VLnluz9a4QyZ4Wh7Sa96Wr9OiMq9lyxrJc5arlxMC33aq7lP8NfUQikj9HpRsiOipNw/u0bh/dq7I2uRjrS9jT9wz92jcv92iyER1a0uCW417T4YULu11HgD/AHqgLD+7XoPwR0z+1vjpokDW3mwq25+MgU4rU5MbiVhsPUrv7Kb+5HuX7VN3FD8PPD+nEjzTAny/gK+SR0H0r6J/ax1OGbx1pumxS7mt1w6A/d9K+edw/u1VRK54HBVD2WUUm/tXf3sZVvTP+Q7Y/wDXxH/6FVfcP7tW9MYf25Y/L/y8J/6FUpI+nqfA/Q7n41/8lKP/AF7x/wAq84r0n41MP+FknI/5d4/5V5zuH92nJK5wZK/9ho/4UMop+4f3aNw/u1FkencZRUm4f3aNy/3KdkFyOipNw/u0m4f3aAuMp7n92lG9f7tPdh5afLQthEWaM07ep/ho3D+7QgPR/gKf+L86d/16z/8AoJrz/Uj/AMT7Uf8Ar7l/9CNehfAZh/wvnTuP+XWf/wBBNcBqTD+3tR+X/l7l/wDQjXz+H/5HmI/69Uv/AEqods3/ALND1f5Ip5ozTtw/u0b1/u19Bc4huaM07cP7tG4f3adx3EHWpYf+P20/6+I/50wMP7tSQsPttp8v/LxH/Ok3oyofEj9E7L/kG2f/AF7x/wAq+Tf2kj/xcaD6V9ZWX/INs/8ArhH/ACr5O/aRI/4WLBkZ4r8F8PXbOflI/XeMv+RX80eNqf3bUwt2qRHGx/lqPcP7tfvvMfj4ZpM+9O3D+7Sbl/u0+YAzSE/KfoaduHZaQsMN8vY0uYDuWP8AxZNP96uGB+UfSu6Yj/hSiHH8VcKHGB8vauzGS+D/AAo9HMN6X+FADS596QMP7tLuH92uRSPODJo3e9G8Z6Ubh/dFU5gG6lB5pN4z92gOM/dqHMGxzHmm7uac7jP3abvH92mphcXNGaTf7Ub/APZq+cBc0ZpN/tRvH92k5juLmjNAcY+7Sb/ap5xC5ozQXH92jeP7tNTGGaM0bx/do3/7NXziDNOU/I1M3j+7T1ceW3y1POA3IozRvH92jeM/dpKfmCDNGaN4/u0bx/dqucAzRmjeP7tJvH939aOcBc0ZpN4/u0Bx/dpc6GMxS0YPpRg+lY2EFFFKqknpTsJsApNSpCT2qeCAsRxWtbWBbHy1jUqKJhUqqJkrak87af8AYz/drp4dKJHCE/QVZGkH/nm35VyPFJHJLGJHIC0P92j7If7tdh/ZB/uN+VH9kH/nm35Uli0R9dRx/wBkOfu05rM7vu11v9kHP3G/KnNpB3/6tvyqvraH9dRx32Q/3aPsh/umux/sg4+435Un9jn+435VP1tB9dRx/wBkP92j7Gf7tdh/ZBx9xvyo/sg/3G/KhYtB9dRx/wBkP92j7I392uw/sg/3G/Kl/sc/882/Kn9bQvrqOQFmfSpUsGJ6V1q6OSf9W35Vct/D9zMwEdrKx9kNRLGpdSJY+KW5x8enMT0NX4NLJP3a9G0n4b+JtUkCWWkuxP8AfG2vSvDvwDuZEWfXL0W57wKM5/GvLxWeYeivfmjxsbxFhsOvfmvTdng9lozyuEjiZ2PZRmvWfBHwa1bWSl5qcf2OyPIJ6v8AhXueg/D3wzoAVrWxR5B/GwzXUhQqhVAA9BwK+VxvE8qnu0FbzZ8PmXGFSqnDCq3m/wBEYnh7wvpHhqwFtptsqHHzSY5NbOBTyOKaxVFLOwVR1J4FfOTrym+aTuz4yo51ZOc3dsMV4z8X/iUNPtpPD2jXAEzDE0qn7tS/E34tQ6bHJo3h+YSXBGJZh/BXzRq2qS3E7yyyM7scsxOSa+qyLJ5VJKvWWnRH2fDXDcqk1icQtOi/VlXU74sWO7JPJPqa5e6m3MTmrF5dFiR1rKlkLN0r9Co0rI/W8NQ5EMdsnrTaPwowfSumx3JWCijB9KMH0osMKKKXBpWAZ719K/so+Hc6pqvimc4itULjcODjng1852NhdanqcGnWcTSTXDiNVUZODxmvsHxLFb/BH9miHw7Z3Ik1O7i5uMYZt3UfhWlON2fHcYYlyw8MupP95WaS9OrPmj4q+KYvGXxe1jX7cFYJJDGiE9NpxXHUpyzM5HLsWP1NJg+lSz6rDYeGGowo09opJfIKtaZ/yHbH/r4T/wBCqrg+lWtMB/t6x4/5eE/9CoSNKnwP0O6+NX/JSj/17x/yrzuvRfjUP+Lkn/r3j/lXnWD6U5rU8/Jv9xo/4UJigDFLg+lFRY9MKKMH0owfSnYAoowfSjB9KLAJinv/AKtKTBzTnH7tKEgIwKWijn0oSA9I+Av/ACXnTv8Ar1n/APQTXAal/wAh7Uf+vuX/ANCNd/8AAXP/AAvjTuP+XWf/ANBNcDqQP9v6jx/y9y/+hGvn8Ov+FzEf9eqX/pVQ7Kn+6w9X+SKtJjmnYPpSYOele/Y4woowfSinYAp0TBLmCQ9ElVz9Ac02jn0osNOzufe3hbxx4a17wjaanaapAsawqrh2Cldo54r5S+NvirT/ABR8SpX0uQS21v8AKso/iPevOUmnRCkdxPGp6qjkD8qZg+9fGZFwXQyjGTxcKjle6S7X/M+ozfiitmWFjhpQStu+9vyHL9xqbT1B2NxTK+0tsfLBTacRxSYPpQkAo6Uh+6foaXBxQQdrcdjSaA7pv+SJJ/vf1rhPT6V3jD/iySf71cHg8cdhXXi/sf4UehmO9L/AhaQmlwfSkwSa5UjzxMcZp1GD6UAGm0NhjmijB9KMH0rNolit1pKc3Wm4NOwIKQnPApSDjpQAcdKtIYCijBz0opNAFFGD6UYPpUWEwoowfSjB9KaQwoowfSjB9Kuwwpw/1bU3BpwB8pqmwhtHejB9KMH0qUJBRRg+lH4VVhhRRg+lGD6UWAKQDFLg+lFIDP8APn/57Sf99Gjz5/8AntJ/30aKKZQfaJ/+e0n/AH0akjnnyP30n/fRoooYpbGrZTzbh++k/wC+jXV6RJI91GruzAnkE5oorzcUeRi9me16FZ2h01CbWHp/cFa62dp/z6w/98Ciivj63xs+Hr/GwNnaZ/49Yf8AvgUv2Ozx/wAekH/fsUUVmjEPsVn/AM+kH/fsUfY7P/n1g/74FFFMA+x2mf8Aj1g/74FH2O0/59YP++BRRUsQfY7T/n1g/wC+BSCztP8An1g/74FFFNAhfsVn/wA+kH/fsUfY7TI/0WD/AL4FFFMZPb2dp9pX/RYOv9wV6JoFnaCSPFrCP+ACiivMzD4Dy8y/hnbBRGh8sBf93ihXc9Xb86KK+TlufEz3Hhmx94/nSF2/vH86KKS3IE3N/eP51558Vb28t/C8ogu54gV/gkK/yoortwP8eHqehl/+8Q9T5Gv7q5ZWZriUsWOSXOTXLXtzcbj+/l/76NFFfsWE2P3DBdDFmuJ8n9/J/wB9GqrTz/8APaT/AL6NFFerE9+nsIZ58/66T/vo0v2if/nvJ/30aKKo0D7RP/z3k/76NH2if/ntJ/30aKKGAefP/wA9pP8Avo0efP8A89pP++jRRSA9e/ZxAuPjZY+ePNweN/zY/Ou0/azvLv8A4TzTIPtU/lKpxHvO0fQUUVvT+E/Psd/yVVD/AAP9T5t+0T/89pP++jR9on/57Sf99GiisT9BD7RP/wA95P8Avo1a0uef+3bL99J/x8J/Ef71FFBFT4H6HefG2aYfEwgTSD/R4ujH+7XnPnz/APPaT/vo0UU5bnn5J/uFH/Cg8+f/AJ7Sf99Gjz5/+e0n/fRooqUemg+0T/8APaT/AL6NH2if/ntJ/wB9GiimAfaJ/wDntJ/30aPPn/57Sf8AfRoopAg8+f8A57Sf99GntcT+Wn76T/vo0UU1swGefP8A89pP++jQbifH+uk/76NFFC3Gem/AGaVvjnp2ZXP+jz9WP9w159q08w8QahiaT/j5k/iP940UV87hv+R5iP8Ar1S/9KqHVP8A3aHq/wAkU/Pn/wCe0n/fRo8+f/ntJ/30aKK+hOQPPn/57Sf99Gjz5/8AntJ/30aKKBoPPn/57Sf99Gjz5/8AntJ/30aKKYhBPP8A89pP++jS+fP/AM9pP++jRRQxj1uJ/Lb99J/30aZ58/8Az2k/76NFFHQSENxPj/XSf99Gj7RPx++k/wC+jRRT6AAnnx/rpP8Avo0vnz4P76T/AL6NFFSwO8aeb/hSqfvpPvn+I+tcH58/H76T/vo0UV14z/l3/hR6OY70/wDCg+0T/wDPaT/vo0n2ifP+uk/76NFFcyPPF8+f/ntJ/wB9GkFxPk/vpP8Avo0UU2DF8+f/AJ7Sf99GnCefd/rpP++jRRWbJYNPPn/XSf8AfRpvnz/89pP++jRRT6ggNxPj/Xyf99GgXE+P9dJ/30aKKpFIDPPj/XSf99Gjz5/+e0n/AH0aKKGIUTz4/wBdJ/30aBPPx++k/wC+jRRWbEJ58+P9dJ/30aPtE/8Az2k/76NFFNDDz5/+e0n/AH0aPtE//PaT/vo0UVoMPPn/AOe0n/fRpwuJ9jfvpP8Avo0UVAhDPPgfvpP++jSGefP+uk/76NFFShIPtE//AD2k/wC+jR9onyP30n/fRooq0MPtE/8Az2k/76NH2if/AJ7Sf99GiikwDz5/+e0n/fRo8+f/AJ7Sf99GiigaP//Z) left bottom/auto 100% no-repeat,linear-gradient(90deg,transparent 60%,#1d1898);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0}
+.where div{background:var(--navy);color:#fff;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.45}
+.where b{display:block;font-size:15px}
+.where b em{font-style:normal;color:#ffb347}
+</style>
+<header class="hero">
+  <h1>Microsoft Ignite:<br>새로운 가능성의 시작</h1>
+  <p class="lead">Ignite 2026의 핵심 발표와 고객 사례, 그리고 직접 해 보는 핸즈온 랩까지</p>
+  <div class="kv" aria-hidden="true"></div>
+</header>
+<div class="where">
+  <div><b><em>3층</em> 그랜드볼룸</b>키노트 · Track 1–3</div>
+  <div><b><em>6층</em> 스튜디오 4·5·6·7</b>핸즈온 랩</div>
+</div>
+
+<style>
+.sec{padding:26px 16px 4px}
+.bar{background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:15px 16px 13px;position:relative;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--grad)}
+.bar h2{font-size:19px;font-weight:900}
+.bar span{font-size:12.5px;color:#a9aed8}
+.tl{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:8px 16px 4px;margin-top:4px}
+.tl li{list-style:none;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl time{width:94px;flex:none;font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl small{display:block;font-size:12.5px;color:var(--mut)}
+</style>
+<section class="sec">
+  <div class="bar"><h2>전체 일정</h2></div>
+  <ul class="tl">
+    <li><time>09:00–10:00</time><div>등록 및 입장</div></li>
+    <li><time>10:00–12:00</time><div><b>키노트</b><small>Microsoft Ignite: 새로운 가능성의 시작</small></div></li>
+    <li><time>12:00–13:00</time><div>점심시간</div></li>
+    <li><time>13:00–16:05</time><div><b>브레이크아웃 세션 · 핸즈온 랩</b><small>3개 트랙 × 4세션, 핸즈온 Type 1·2</small></div></li>
+    <li><time>16:05–16:20</time><div>휴식</div></li>
+    <li><time>16:20–16:30</time><div><b>럭키드로우</b></div></li>
+  </ul>
+</section>
+
+<style>
+.key{background:var(--card);border-radius:12px;padding:18px 16px;margin-top:0;position:relative;overflow:hidden}
+.key::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.kt{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;border-radius:20px;padding:3px 11px}
+.key h3{font-size:19px;line-height:1.35;font-weight:900;margin-top:10px}
+.key .tm{font-size:13px;font-weight:700;color:var(--t2);margin-top:2px}
+.key p{font-size:14px;color:var(--sub);margin-top:10px}
+.spk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.spk span,.who span{background:#fff;border:1px solid #dde2ec;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.spk i,.who i{font-style:normal;font-weight:400;color:var(--mut);margin-left:4px}
+</style>
+<section class="sec">
+  <div class="key">
+    <span class="kt">KEYNOTE</span>
+    <h3>Microsoft Ignite: 새로운 가능성의 시작</h3>
+    <div class="tm">10:00–12:00 · 3층 그랜드볼룸</div>
+    <p>Microsoft Ignite 2026의 핵심 발표를 정리하고, 같은 무대에 오른 KT·인텐스·LG플러스가 전사 AI 확산부터 운영 비용 절감, 에이전트 거버넌스까지 실제 경험을 나눕니다.</p>
+    <div class="spk">
+      <span>이정인<i>Specialist Team Unit Lead</i></span><span>이정훈<i>Senior SE Manager</i></span><span>강성권<i>Dir Sales Business Dev</i></span><span>장광운<i>Customer Security Officer</i></span><span>최정우<i>Senior Solution Engineer</i></span><span>KT 김준원<i>팀장</i></span><span>KT 이성현<i>과장</i></span><span>LG플러스 전대현<i>팀장</i></span><span>인텐스 이승현<i>대표</i></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.filt{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:10px 16px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.filt button{flex:none;font:700 13px/1 inherit;font-family:inherit;border:1.5px solid #d5d9e6;background:#fff;color:var(--sub);border-radius:20px;padding:9px 13px;min-height:38px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.filt button:focus-visible{outline:2px solid var(--t2);outline-offset:2px}
+.filt button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.slot{margin-top:18px}
+.slot h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;margin:0 2px 10px;font-variant-numeric:tabular-nums}
+.slot h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.slot h3 small{font-size:12px;font-weight:500;color:var(--mut);order:2}
+.c{--k:var(--t1);background:var(--card);border-radius:12px;padding:16px 16px 15px;margin-bottom:10px;position:relative;overflow:hidden}
+.c::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--k)}
+.c.t2{--k:var(--t2)}.c.t3{--k:var(--t3)}.c.l1{--k:var(--l1)}.c.l2{--k:var(--l2)}
+.c .tg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--sub)}
+.c .tg b{color:var(--k);font-weight:900}
+.pill{display:inline-block;background:var(--k);color:#fff;border-radius:20px;padding:3px 11px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.c h4{font-size:17px;line-height:1.38;font-weight:900;margin-top:9px}
+.c .s{font-size:14px;line-height:1.45;font-weight:700;color:var(--sub);margin-top:3px}
+.c hr{border:0;width:28px;height:3px;background:var(--k);margin:12px 0 10px}
+.c p{font-size:14px;color:var(--mut)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nt{font-size:13px;color:var(--l2);font-weight:500;margin-top:8px}
+.c.l1 .nt{color:var(--l1)}
+[hidden]{display:none!important}
+</style>
+<nav class="filt" aria-label="트랙 필터">
+  <button aria-pressed="true" data-f="all">전체</button>
+  <button aria-pressed="false" data-f="t1"><i style="background:var(--t1)"></i>Track 1</button>
+  <button aria-pressed="false" data-f="t2"><i style="background:var(--t2)"></i>Track 2</button>
+  <button aria-pressed="false" data-f="t3"><i style="background:var(--t3)"></i>Track 3</button>
+  <button aria-pressed="false" data-f="lab"><i style="background:var(--l2)"></i>핸즈온</button>
+</nav>
+
+<section class="sec" id="breakout">
+  <div class="bar"><h2>오후 세션</h2><span>Breakout Sessions · 3층 그랜드볼룸</span></div>
+  <div style="height:4px"></div>
+
+  <div class="slot"><h3>13:00–13:35</h3>
+    <article class="c t1" data-t="t1"><div class="tg"><span class="pill">TRACK 1</span>AI Platform &amp; Development</div>
+      <h4>에이전트 시대의 데이터 플랫폼</h4><div class="s">운영 데이터부터 분석까지, AI가 이해하는 데이터 만들기</div><hr>
+      <p>AI 에이전트가 제대로 일하려면 모델보다 먼저 우리 회사 데이터를 이해할 수 있어야 합니다. Ignite 2026에서 발표된 Azure HorizonDB·Fabric HorizonDB와 Fabric IQ를 중심으로, 운영 데이터부터 분석 데이터까지 OneLake에 모으고 비즈니스 의미(온톨로지)를 더해 에이전트가 이해하고 행동할 수 있는 데이터 기반을 만드는 방법을 소개합니다.</p>
+      <div class="who"><span>박숙봉<i>Senior Solution Engineer</i></span></div></article>
+    <article class="c t2" data-t="t2"><div class="tg"><span class="pill">TRACK 2</span>Copilot, Agents &amp; Business Transformation</div>
+      <h4>Copilot이 동료가 되는 순간</h4><div class="s">AI에게 질문하던 시간에서, 일을 맡기는 시간으로</div><hr>
+      <p>Copilot이 업무를 이어 가는 하룻밤을 시연으로 보여드립니다. Microsoft 365 앱과 Teams에서의 협업, 그리고 Work IQ가 제공하는 업무 맥락을 통해 Copilot이 '끝까지 해내는 동료'가 되는 과정을 소개하고, 내일 바로 첫 업무를 맡겨 볼 수 있도록 실행 방법까지 안내합니다.</p>
+      <div class="who"><span>박연수<i>Solution Specialist</i></span></div></article>
+    <article class="c t3" data-t="t3"><div class="tg"><span class="pill">TRACK 3</span>AI Security &amp; Governance</div>
+      <h4>AI Agent가 주도하는 차세대 보안 운영의 혁신</h4><div class="s">수동 대응을 넘어 자율 대응의 시대로</div><hr>
+      <p>AI는 이제 보안의 보조 도구를 넘어 보안 운영의 핵심 주체가 되고 있습니다. Ignite에서 공개된 Microsoft Perception을 중심으로, 공격·방어·운영 영역의 AI Agent가 위협 탐지부터 분석·대응까지 함께 수행하는 Agentic SOC와 지능형 보안 운영 자동화 방안을 소개합니다.</p>
+      <div class="who"><span>김현아<i>Solution Engineer</i></span></div></article>
+  </div>
+
+  <div class="slot"><h3>13:50–14:25<small>13:35–13:50 휴식</small></h3>
+    <article class="c t1" data-t="t1"><div class="tg"><span class="pill">TRACK 1</span>AI Platform &amp; Development</div>
+      <h4>실험을 넘어 운영으로</h4><div class="s">모델·에이전트·거버넌스를 하나로 잇는 엔터프라이즈 AI 플랫폼 전략</div><hr>
+      <p>AI를 실험에서 운영으로 옮기려면 좋은 모델만으로는 부족하고, 에이전트를 배포하고 통제하며 계속 개선하는 플랫폼이 필요합니다. Microsoft Ignite 2026에서 공개된 Microsoft Foundry 업데이트를 중심으로, 에이전트를 프로덕션에 올리고 모델·에이전트·도구를 한 곳에서 관측·평가·통제하는 엔터프라이즈 AI 플랫폼 전략을 소개합니다.</p>
+      <div class="who"><span>이언<i>Senior Solution Engineer</i></span></div></article>
+    <article class="c t2" data-t="t2"><div class="tg"><span class="pill">TRACK 2</span>Copilot, Agents &amp; Business Transformation</div>
+      <h4>업무를 아는 사람이 앱을 만드는 시대</h4><div class="s">아이디어부터 배포·관리까지</div><hr>
+      <p>자연어로 업무 아이디어를 대시보드나 앱으로 구체화하고 Copilot Code로 제작하는 경험을 소개합니다. Copilot Managed Runtime을 통해 앱을 Microsoft 환경에서 관리·보안·수명주기 통제하는 방식을 살펴보고, Work IQ로 앱과 Agent가 활용할 기업 업무 맥락을 연결합니다.</p>
+      <div class="who"><span>조운호<i>Solution Engineer</i></span></div></article>
+    <article class="c t3" data-t="t3"><div class="tg"><span class="pill">TRACK 3</span>AI Security &amp; Governance</div>
+      <h4>XDR과 SIEM의 경계를 넘어서는 AI 기반의 통합보안운영</h4><hr>
+      <p>Defender XDR과 SIEM이 하나의 플랫폼으로 통합되면서 보안 운영 방식도 달라지고 있습니다. 흩어진 보안 신호를 한 곳에서 보고, AI가 탐지·조사·대응을 이어서 수행하는 통합 보안 운영의 새로운 모습과 도입 시 고려할 점을 살펴봅니다.</p>
+      <div class="who"><span>안영택<i>Program Manager</i></span></div></article>
+  </div>
+
+  <div class="slot"><h3>14:40–15:15<small>14:25–14:40 휴식</small></h3>
+    <article class="c t1" data-t="t1"><div class="tg"><span class="pill">TRACK 1</span>AI Platform &amp; Development</div>
+      <h4>쏟아지는 모델 경쟁의 시대, 목적에 맞는 AI 모델 전략</h4><div class="s">Ignite 2026 모델 업데이트 한눈에 보기</div><hr>
+      <p>수많은 AI 모델이 쏟아지는 시대에 단일 모델 경쟁을 넘어, 업무 목적에 맞춰 최적의 모델을 조합하고 운영하는 실전 전략을 소개합니다. Microsoft Ignite 2026에서 공개된 최신 프론티어·특화 모델과 동적 라우팅 업데이트를 한눈에 살펴보고, 품질과 비용을 모두 잡는 AI 아키텍처 해법을 공유합니다.</p>
+      <div class="who"><span>임혜훈<i>Solution Engineer</i></span></div></article>
+    <article class="c t2" data-t="t2"><div class="tg"><span class="pill">TRACK 2</span>Copilot, Agents &amp; Business Transformation</div>
+      <h4>우리는 언제, 어떻게 Copilot Studio를 써야할까</h4><div class="s">앞으로의 Copilot Studio 포지션과 활용 타이밍</div><hr>
+      <p>AX가 반드시 모든 직원이 AI 서비스를 하나하나 개발하자는 이야기는 아닙니다. Cowork, Autopilot을 쓸 때와 Copilot Studio를 고려해야 할 때를 구분하고, 앞으로 Copilot Studio를 통해 할 수 있는 비즈니스 개선 방법을 소개합니다.</p>
+      <div class="who"><span>최지원<i>Senior Solution Engineer</i></span></div></article>
+    <article class="c t3" data-t="t3"><div class="tg"><span class="pill">TRACK 3</span>AI Security &amp; Governance</div>
+      <h4>AI 시대에 맞춰 새롭게 진화하는 위협 인텔리전스</h4><div class="s">보안 신호에서 AI 속도의 위협 대응까지</div><hr>
+      <p>공격자는 AI와 소프트웨어 공급망을 이용해 공격 속도와 규모를 크게 키우고 있습니다. 이제 위협 인텔리전스(TI)는 흩어진 보안 신호를 AI 속도의 선제 방어로 바꾸는 보안 스택의 핵심입니다. Ignite에서 공개된 위협 인텔리전스 업데이트를 바탕으로, 보안 신호를 실제 방어로 연결하는 방법을 소개합니다.</p>
+      <div class="who"><span>김동민<i>Solution Specialist</i></span></div></article>
+  </div>
+
+  <div class="slot"><h3>15:30–16:05<small>15:15–15:30 휴식</small></h3>
+    <article class="c t1" data-t="t1"><div class="tg"><span class="pill">TRACK 1</span>AI Platform &amp; Development</div>
+      <h4>개발팀에 AI 팀원이 여러 명 생긴다면</h4><div class="s">Ignite 2026이 보여준 멀티 모델 코딩 에이전트</div><hr>
+      <p>AI 코딩 에이전트는 이제 한 명의 도우미가 아니라, 여러 명의 팀원이 되었습니다. Microsoft Ignite에서 발표된 GitHub Copilot의 멀티 모델 에이전트가 일을 맡기고, 모델을 나누고, 결과를 검증하는 과정을 소개합니다.</p>
+      <div class="who"><span>기철민<i>Solution Engineer</i></span></div></article>
+    <article class="c t2" data-t="t2"><div class="tg"><span class="pill">TRACK 2</span>Copilot, Agents &amp; Business Transformation</div>
+      <h4>우리 회사의 IQ를 모든 에이전트에게</h4><div class="s">Work·Fabric·Foundry·Web IQ, 그리고 Microsoft IQ</div><hr>
+      <p>모든 기업이 같은 AI 모델을 쓰는 시대, 차이는 우리 회사만의 컨텍스트에서 나옵니다. Ignite 2026에서 발표된 Microsoft IQ와 4개 IQ가 업무, 데이터, 지식, 웹 정보를 연결해 모든 에이전트에서 재사용하게 하는 방법을 소개합니다.</p>
+      <div class="who"><span>안창주<i>Solution Engineer</i></span></div></article>
+    <article class="c t3" data-t="t3"><div class="tg"><span class="pill">TRACK 3</span>AI Security &amp; Governance</div>
+      <h4>AI 예산, 내년에도 승인받으려면</h4><div class="s">사용량을 성과로 증명하는 AI FinOps</div><hr>
+      <p>AI 사용량과 지출을 파악하고 예산·자원 배분을 최적화하는 방법, 사용량을 업무 성과와 연결해 ROI를 측정하는 방법, 어떤 시나리오를 확대·조정할지 판단하는 기준을 다룹니다. AI FinOps와 비즈니스 가치 실현에 초점을 둡니다.</p>
+      <div class="who"><span>서준모<i>Sales Excellence</i></span></div></article>
+  </div>
+</section>
+
+<section class="sec" id="lab" data-t="lab">
+  <div class="bar"><h2>핸즈온 랩</h2><span>Hands-on Labs · 6층 스튜디오 4·5·6·7</span></div>
+  <div style="height:18px"></div>
+  <article class="c l1"><div class="tg"><b>TYPE 1</b>Microsoft 365·Copilot 기반 업무 시나리오</div>
+    <div style="margin-top:8px"><span class="pill">13:00–13:35 · 13:50–14:25 · 14:40–15:15 · 15:30–16:05</span></div>
+    <h4>Copilot Challenge Lab</h4><div class="s">AI로 업무를 해결하고, 나만의 에이전트까지 직접 만드는 실전 미션</div><hr>
+    <p>Microsoft 365 Copilot으로 실제 업무 미션을 해결하고, 나만의 업무 에이전트를 직접 만들어 보는 실습입니다. 코딩 없이 참여할 수 있으며, Copilot을 바로 업무에 활용해 보고 싶은 현업 실무자와 비즈니스 담당자께 추천합니다.</p>
+    <div class="nt">※ 개인 노트북 없이도 현장에 마련된 노트북으로 Copilot 챌린지에 참여하실 수 있습니다.</div></article>
+  <article class="c l2"><div class="tg"><b>TYPE 2</b>Microsoft IQ 기반 기업 데이터·업무 맥락 활용</div>
+    <div style="margin-top:8px"><span class="pill">13:00–14:25 · 14:40–16:05</span></div>
+    <h4>AI 코딩 에이전트, 제대로 쓰는 법</h4><div class="s">작업에 맞게 모델을 고르고, 우리 팀 개발 패턴을 적용하는 개발 실습</div><hr>
+    <p>GitHub Copilot이 우리 팀의 개발 표준과 품질 기준을 따르도록 만드는 실습 세션입니다. 요구사항 정의부터 테스트, 검증까지 AI 개발 과정에 팀의 규칙을 적용하고, 이를 다른 프로젝트에서도 바로 재사용할 수 있도록 패키징하는 방법을 다룹니다.</p>
+    <div class="who"><span>김기철<i>Solution Engineer</i></span><span>고대운<i>Cloud Solution Architect</i></span></div></article>
+  <article class="c l2"><div class="tg"><b>TYPE 2</b>Microsoft IQ 기반 기업 데이터·업무 맥락 활용</div>
+    <div style="margin-top:8px"><span class="pill">13:00–14:25 · 14:40–16:05</span></div>
+    <h4>데이터에서 의사결정까지</h4><div class="s">Microsoft IQ로 우리 회사 업무를 이해하는 지능형 에이전트 직접 만들기</div><hr>
+    <p>Microsoft IQ의 Foundry, Web, Work, Fabric IQ를 활용하여 가상의 비즈니스 시나리오를 구현하고, 각 IQ가 데이터와 지식을 연결해 AI 경험을 만드는 과정을 직접 체험하는 Hands-on Workshop입니다.</p>
+    <div class="nt">※ GitHub 무료 계정을 만들어 오시길 권장드립니다.</div>
+    <div class="who"><span>소원성<i>Solution Engineer</i></span></div></article>
+</section>
+
+<style>
+.notice{margin:8px 16px 0;background:var(--card);border-left:4px solid var(--l2);border-radius:0 10px 10px 0;padding:13px 15px;font-size:13.5px;color:var(--sub)}
+.notice b{color:var(--ink)}
+.end{position:relative;margin-top:28px;background:linear-gradient(100deg,#0a0d3e,#1d1898);color:#fff;padding:26px 20px 28px;overflow:hidden}
+.end::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
+.end time{font-size:13px;color:#a9aed8;font-weight:700}
+.end b{display:block;font-size:22px;font-weight:900;margin-top:2px}
+</style>
+<div class="notice"><b>※ 핸즈온 랩 안내</b> 사전 등록 없이 현장 선착순으로 입장합니다. Type 2 핸즈온을 희망하시는 분들은 <b>개인 노트북을 반드시 지참</b>해 주세요.</div>
+<footer class="end"><time>16:20–16:30</time><b>럭키드로우</b></footer>
+
+<script>{
+const btns=[...document.querySelectorAll('.filt button')];
+const cards=[...document.querySelectorAll('#breakout .c')];
+const slots=[...document.querySelectorAll('#breakout .slot')];
+const bo=document.getElementById('breakout'),lab=document.getElementById('lab');
+const apply=f=>{
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.t===f));
+  slots.forEach(s=>s.hidden=!s.querySelector('.c:not([hidden])'));
+  bo.hidden=f==='lab'; lab.hidden=!(f==='all'||f==='lab');
+};
+btns.forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.f);(b.dataset.f==='lab'?lab:bo).scrollIntoView({block:'start'})}));
+}</script>
+</body></html>
