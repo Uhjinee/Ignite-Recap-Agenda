@@ -22,8 +22,11 @@ h1,h2,h3,h4{text-wrap:balance}
 </style></head><body>
 
 <style>
-.hero{display:flex;align-items:center;aspect-ratio:16/9;background:linear-gradient(90deg,rgba(3,3,33,.22),transparent 75%),#030321 url("assets/ignite-hero.png") center/cover no-repeat;color:#fff;padding:52px 20px 24px}
-.hero h1{max-width:76%;font-size:clamp(20px,5.6vw,26px);line-height:1.45;font-weight:900;letter-spacing:-.02em;text-wrap:pretty}
+.hero{position:relative;display:flex;align-items:center;aspect-ratio:16/9;background:linear-gradient(90deg,rgba(3,3,33,.22),transparent 75%),#030321 url("assets/ignite-hero.png") center/cover no-repeat;color:#fff;padding:52px 20px 24px}
+/* Scale only the bitmap's existing logo to 70%, keeping the full neon composition. */
+.hero::before{content:"";position:absolute;left:4%;top:7%;width:15%;height:6%;background:#030321;pointer-events:none}
+.hero::after{content:"";position:absolute;left:4.166667%;top:7.407407%;width:9.84375%;aspect-ratio:4.5;background:url("assets/ignite-hero.png") 4.848485% 7.843137%/711.111111% 1800% no-repeat;pointer-events:none}
+.hero h1{max-width:68%;font-size:clamp(18px,4.8vw,22px);line-height:1.45;font-weight:900;letter-spacing:-.02em;text-wrap:pretty}
 .event-info{padding:20px 20px 0}
 .event-meta{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;font-size:12px;line-height:1.6;font-weight:500;color:var(--navy)}
 .event-meta li{display:flex;align-items:center;gap:8px;white-space:nowrap}
